@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {"id": "north-loop", "name": "North Loop", "group": "North", "start": 540, "end": 660, "qualification": "van"},
+    {"id": "north-express", "name": "North Express", "group": "North", "start": 600, "end": 690, "qualification": "van"},
+    {"id": "airport-loop", "name": "Airport Loop", "group": "Airport", "start": 660, "end": 780, "qualification": "cargo"},
+    {"id": "river-run", "name": "River Run", "group": "River", "start": 540, "end": 660, "qualification": "liftgate"}
+  ],
+  "drivers": [
+    {"id": "maya", "name": "Maya Ortiz", "qualifications": ["van"], "shift": [480, 720], "busy": []},
+    {"id": "devon", "name": "Devon Park", "qualifications": ["van", "cargo"], "shift": [480, 840], "busy": [[540, 630]]},
+    {"id": "tess", "name": "Tess Brooks", "qualifications": ["liftgate"], "shift": [480, 840], "busy": [[510, 690]]}
+  ]
+}
