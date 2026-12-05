@@ -60,6 +60,12 @@ Tests cover TwiML, signed webhook and WebSocket fixtures, a mocked model functio
 5. **Run the live smoke test** · Dial from a regular phone. Ask for North Loop, confirm after the full readback, and confirm again. Check the ledger for exactly one new North Loop row. Call again and ask for North, then River Run. Listen for the two choices, then the no-driver reply. Try talking over an offer and verify that a truncated readback is repeated before it can be confirmed. If the call drops before the greeting, check the Twilio call log and the WebSocket handshake. If the greeting works but a full route name keeps prompting for clarification, check model access or API billing and app logs. Capture the live call for the public video after these checks.
 6. **Keep it reachable for judging** · Use a stable HTTPS/WSS host, persistent database, and funded accounts through **February 16, 2027 at 8:00 p.m. Indianapolis time**. Test from a phone outside the developer setup. Submit the dial-in number and simple test phrases from the [demo script](DEMO.md). No application login or caller allowlist is needed.
 
+### Automated live smoke test
+
+Use a second Twilio number or an existing verified outgoing caller ID for `TWILIO_TEST_FROM`. Set `TWILIO_TEST_TO` to the Twilio demo number on the same account, with its direct POST webhook from step 4. Use the same local `DISPATCH_DB` for Uvicorn and the test, preferably a fresh rehearsal database if you already assigned North Loop from this caller. Load `.env` as above in both terminals.
+
+Run `python live_smoke.py` to preview the spoken script for free. Run `python live_smoke.py --place-call` to initiate one billable test call. The script speaks the ambiguous request, clarifies it, and says “confirm assignment” twice. It checks that the call completed and that SQLite contains exactly one expected row. It does not record audio or score the spoken replies.
+
 ## Eligibility and cost
 
 Official rules checked December 4, 2026. The submission deadline is **January 25, 2027 at 8:00 p.m. Indianapolis time (5:00 p.m. Pacific)**. The judging period ends February 16 at 5:00 p.m. Pacific. [Official rules](https://twilio.devpost.com/rules)
